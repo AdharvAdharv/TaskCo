@@ -2,6 +2,7 @@ import Task from "../models/Task.js";
 
 // 📝 Create Task
 export const createTask = async (req, res) => {
+  try{
   const { title, description, priority, dueDate } = req.body;
 
   if (!title) {
@@ -17,19 +18,27 @@ export const createTask = async (req, res) => {
   });
 
   res.status(201).json(task);
+} catch {
+  res.status(500).send("Internal Server Error");
+}
 };
 
 // 📄 Get All Tasks (User specific)
 export const getTasks = async (req, res) => {
+  try{
   const tasks = await Task.find({ user: req.user._id }).sort({
     createdAt: -1,
   });
 
   res.json(tasks);
+} catch {
+  res.status(500).send("Internal Server Error");
+}
 };
 
 // ✏️ Update Task
 export const updateTask = async (req, res) => {
+  try{
   const task = await Task.findById(req.params.id);
 
   if (!task) {
@@ -51,10 +60,14 @@ export const updateTask = async (req, res) => {
 
   const updatedTask = await task.save();
   res.json(updatedTask);
+} catch {
+  res.status(500).send("Internal Server Error");
+}
 };
 
 // 🗑️ Delete Task
 export const deleteTask = async (req, res) => {
+  try{
   const task = await Task.findById(req.params.id);
 
   if (!task) {
@@ -67,4 +80,7 @@ export const deleteTask = async (req, res) => {
 
   await task.deleteOne();
   res.json({ message: "Task removed" });
+} catch {
+  res.status(500).send("Internal Server Error");
+}
 };

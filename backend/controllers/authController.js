@@ -11,6 +11,9 @@ const generateToken = (id) => {
 
 // 📝 Register
 export const registerUser = async (req, res) => {
+  try{
+
+  
   const { name, email, password } = req.body;
 
   if (!name || !email || !password) {
@@ -36,10 +39,14 @@ export const registerUser = async (req, res) => {
     email: user.email,
     token: generateToken(user._id),
   });
-};
+} catch {
+  res.status(500).send("Internal Server Error");
+}
+}
 
 // 🔑 Login
 export const loginUser = async (req, res) => {
+  try{
   const { email, password } = req.body;
 
   const user = await User.findOne({ email });
@@ -58,4 +65,7 @@ export const loginUser = async (req, res) => {
     email: user.email,
     token: generateToken(user._id),
   });
+} catch {
+  res.status(500).send("Internal Server Error");
+}
 };

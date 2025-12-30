@@ -13,7 +13,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use('/api/auth',authroutes)
-app.use('/api/task',taskRoutes);
+app.use('/api/tasks',taskRoutes);
 
 app.get("/", (req, res) => {
   res.send("TaskFlow API running 🚀");
